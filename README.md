@@ -157,6 +157,7 @@ gcloud run deploy aero-fracas-agent \
 ## 📖 Documentation
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — End-to-end system flowchart, A2A sequence diagrams (in-stock dispatch & deadlock-prevention paths), module-by-module code walkthrough, core engineering decisions, vector similarity math, SQLite WAL vs. Cloud SQL/Firestore scaling, and OpenTelemetry span schema.
+- **[docs/CONCEPTS_GUIDE.md](docs/CONCEPTS_GUIDE.md)** — Complete beginner-to-expert conceptual reference explaining every aviation term, agentic AI pattern (A2A, RAG, embeddings, guardrails, deadlock prevention, evals), and engineering tool (Python `.venv`, Pydantic, FastAPI, Streamlit, SQLite WAL, OpenTelemetry, Docker, CI/CD, Cloud Run) used in this PoC, plus an A–Z glossary.
 
 ---
 
