@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    container_name: aero-fracas-api
+    ports:
+      - "8080:8080"
+    environment:
+      - MOCK_MODE=${MOCK_MODE:-true}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SQLITE_DB_PATH=/app/data/sessions.db
+      - OTEL_CONSOLE_EXPORT=${OTEL_CONSOLE_EXPORT:-false}
+      - ENABLE_CLOUD_TRACE=${ENABLE_CLOUD_TRACE:-false}
+    volumes:
+      - fracas_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ui:
+    build: .
+    container_name: aero-fracas-ui
+    command: ["streamlit", "run", "ui/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      - MOCK_MODE=${MOCK_MODE:-true}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - API_BASE_URL=http://api:8080
+      - SQLITE_DB_PATH=/app/data/sessions.db
+    volumes:
+      - fracas_data:/app/data
+    depends_on:
+      - api
+
+volumes:
+  fracas_data:
